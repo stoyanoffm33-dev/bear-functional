@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="bg">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bear Functional | Сила и кондиция в Банско</title>
+    <meta name="description"
+        content="Bear Functional - тренировки за сила, мобилност и функционалност в Банско. Градски примални движения, калистеника и кондиция.">
+    <link rel="alternate" hreflang="bg" href="http://www.bearfunctional.com/">
+    <link rel="alternate" hreflang="en" href="http://www.bearfunctional.com/en/">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="logo.png">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo-wrapper">
+                <img src="logo.png" alt="Bear Functional Logo" class="nav-logo">
+            </div>
+            <div class="nav-links">
+                <a href="#schedule" data-i18n="nav-schedule">Тренировки</a>
+                <a href="#about" data-i18n="nav-about">За мен</a>
+                <a href="#footer" data-i18n="nav-contact">Контакт</a>
+                <button id="lang-switch" class="btn-secondary">EN</button>
+            </div>
+            <div class="burger-menu" id="burger-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-overlay"></div>
+        <img src="hero.webp" alt="Bear Functional Gym Bansko" class="hero-img">
+        <div class="hero-content container">
+            <h1 data-i18n="hero-title">Bear Functional | Сила и кондиция в Банско</h1>
+            <p class="subtitle" data-i18n="hero-subtitle">Овладей тялото си. Изгради истинска сила. В сърцето на
+                планината.</p>
+            <a href="#booking" class="btn-primary" data-i18n="hero-cta">Запиши се сега</a>
+        </div>
+    </header>
+
+    <section id="schedule" class="schedule-section">
+        <div class="container">
+            <div class="overlap-card">
+                <div class="schedule-grid" id="cards-container">
+                    <!-- Cards will be injected by JS -->
+                </div>
+
+                <div class="bonus-schedule-title">
+                    <h3 data-i18n="bonus-schedule-title">Седмичен Преглед</h3>
+                </div>
+                <div class="schedule-table-wrapper" id="table-container">
+                    <!-- Table will be injected by JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="booking" class="booking-section">
+        <div class="container">
+            <div class="booking-form-wrapper">
+                <h2 data-i18n="booking-title">Запази своето място</h2>
+                <form id="booking-form">
+                    <div class="form-group">
+                        <label for="name" data-i18n="label-name">Име</label>
+                        <input type="text" id="name" name="name" required placeholder="Вашето име">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone" data-i18n="label-phone">Телефон</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="08XX XXX XXX">
+                    </div>
+                    <div class="form-group">
+                        <label for="workout-select" data-i18n="label-workout">Избери тренировка и дата</label>
+                        <select id="workout-select" name="workout-date" required>
+                            <option value="" data-i18n="option-select">Избери от списъка...</option>
+                            <!-- Options will be injected by JS based on 30-day window -->
+                        </select>
+                        <p id="availability-msg"
+                            style="font-size: 0.85rem; margin-top: 0.5rem; font-weight: 700; color: var(--primary-color);">
+                        </p>
+                    </div>
+                    <button type="submit" class="btn-primary full-width" data-i18n="btn-submit">Запази място</button>
+                </form>
+
+                <div id="booking-success" class="hidden">
+                    <div class="success-content">
+                        <img src="logo.png" alt="Bear Functional" class="success-logo">
+                        <h3 data-i18n="success-title">Мястото ти е запазено!</h3>
+                        <p data-i18n="success-msg">Очакваме те в залата. Не забравяй чисти обувки и добро настроение!
+                        </p>
+                        <div class="success-actions">
+                            <button id="add-to-calendar" class="btn-secondary" data-i18n="btn-calendar">📅 Добави в
+                                календар</button>
+                            <a href="https://maps.app.goo.gl/XXXX" target="_blank" class="btn-secondary"
+                                data-i18n="btn-maps">📍 Виж в Google Maps</a>
+                        </div>
+                        <div class="entrance-preview">
+                            <p data-i18n="entrance-label">Търси този вход:</p>
+                            <img src="entrance.webp" alt="Gym Entrance">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="benefits" class="benefits-section">
+        <div class="container">
+            <div class="benefits-content-wrapper">
+                <h2 class="section-title" data-i18n="benefits-title">Защо Bear Functional?</h2>
+                <div class="benefits-grid">
+                    <div class="benefit-item">
+                        <h3 data-i18n="benefit-1">Повишена костна плътност¹</h3>
+                        <p data-i18n="benefit-1-desc">Тренировките със съпротивление заздравяват скелетната система.</p>
+                    </div>
+                    <div class="benefit-item">
+                        <h3 data-i18n="benefit-2">Подобрен метаболизъм²</h3>
+                        <p data-i18n="benefit-2-desc">Повече мускулна маса означава по-висок енергиен разход в покой.
+                        </p>
+                    </div>
+                    <div class="benefit-item">
+                        <h3 data-i18n="benefit-3">Когнитивна функция³</h3>
+                        <p data-i18n="benefit-3-desc">Физическата активност подобрява фокуса и паметта.</p>
+                    </div>
+                    <div class="benefit-item">
+                        <h3 data-i18n="benefit-4">Качествен сън⁴</h3>
+                        <p data-i18n="benefit-4-desc">Регулиране на циркадните ритми чрез физическо натоварване.</p>
+                    </div>
+                </div>
+                <div class="benefit-references">
+                    <p>¹ Wolfe, R. R. (2006). The underappreciated role of muscle in health and disease.</p>
+                    <p>² Westcott, W. L. (2012). Resistance training is medicine: effects of strength training on
+                        health.
+                    </p>
+                    <p>³ Liu-Ambrose, T., et al. (2010). Resistance training and executive functions in senior women.
+                    </p>
+                    <p>⁴ Ferris, L. T., et al. (2005). Resistance training and sleep quality.</p>
+                </div>
+                <div class="benefits-cta">
+                    <a href="#booking" class="btn-primary" data-i18n="hero-cta">Запиши се сега</a>
+                </div>
+            </div>
+        </div>
+        </div>
+    </section>
+
+    <section id="about" class="about-section">
+        <div class="container flex-layout">
+            <div class="about-image">
+                <img src="me.webp" alt="Coach Ivan The Bear">
+                <div class="about-badge">
+                    <span class="badge-title">Head Coach</span>
+                    <span class="badge-name">Ivan The Bear</span>
+                </div>
+            </div>
+            <div class="about-text">
+                <h2 data-i18n="about-title">За мен</h2>
+                <p data-i18n="about-p1">В Bear Functional вярваме в движението като начин на живот. Фокусираме се върху
+                    калистеника, примални движения и функционална сила, която ви служи всеки ден.</p>
+                <ul class="about-highlights">
+                    <li data-i18n="about-h1">Над 10 години опит в калистеника и функционални тренировки</li>
+                    <li data-i18n="about-h2">Сертифициран специалист по Kondition & Strength</li>
+                    <li data-i18n="about-h3">Трансформирал живота на над 500+ активни клиенти</li>
+                    <li data-i18n="about-h4">Експерт по Primal Movement & Animal Flow</li>
+                </ul>
+                <div class="bio-tagline" data-i18n="about-tagline">⛓️ Bodyweight, Movement & Primal Strength</div>
+                <a href="#booking" class="btn-primary" data-i18n="about-cta"
+                    style="display: inline-block; margin-top: 1rem;">Започни своята трансформация</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="events" class="events-section">
+        <div class="container">
+            <h2 class="section-title" data-i18n="events-title">Събития</h2>
+            <div class="event-card">
+                <div class="event-main-img">
+                    <img src="viking1.jpg" alt="Viking Warrior Challenge">
+                </div>
+                <div class="event-content">
+                    <h3 class="event-name">Viking Warrior Challenge</h3>
+                    <div class="event-description">
+                        <div class="desc-content">
+                            <p class="desc-intro">The Viking Warrior Challenge was a multi-week, team-based fitness
+                                competition I designed and delivered to increase member engagement, build community
+                                culture, and create a unique performance-focused experience within the gym.</p>
+                            <div class="desc-more hidden">
+                                <p>The concept combined functional fitness testing with gamification and storytelling.
+                                    Participants were divided into two teams — Berserker and Varangian — and competed
+                                    across three progressive weeks of physical trials, including SkiErg, rowing, tire
+                                    flips, sled push/pull, farmer carries, and skill-based challenges.</p>
+                                <p>A distinctive feature of the event was the “rune system,” where each participant drew
+                                    a card that applied a strategic advantage or disadvantage throughout the
+                                    competition. This added unpredictability, tactical decision-making, and
+                                    entertainment value while maintaining performance integrity.</p>
+                                <p>Each week included eliminations based on combined pair scores, building competitive
+                                    tension toward a final team-vs-team showdown. The event concluded with a
+                                    Viking-themed feast, strengthening community bonds and celebrating participant
+                                    achievement.</p>
+                                <p><strong>The challenge successfully:</strong></p>
+                                <ul class="desc-list">
+                                    <li>Increased member engagement and retention</li>
+                                    <li>Enhanced team cohesion and gym culture</li>
+                                    <li>Integrated sponsors and external collaborators</li>
+                                    <li>Created strong social media engagement and brand storytelling opportunities</li>
+                                </ul>
+                                <p>It demonstrated my ability to design, structure, and execute large-scale, themed
+                                    fitness events that combine performance testing, strategy, and community experience.
+                                </p>
+                            </div>
+                        </div>
+                        <button class="btn-expand" id="viking-read-more" data-i18n="btn-read-more">Read More</button>
+                    </div>
+                </div>
+            </div>
+            <div class="event-gallery">
+                <div class="gallery-grid">
+                    <div class="gallery-item"><img src="viking2.jpg" alt="Gallery 1" class="gallery-thumb"
+                            onclick="openLightbox(this.src)"></div>
+                    <div class="gallery-item"><img src="viking3.jpg" alt="Gallery 2" class="gallery-thumb"
+                            onclick="openLightbox(this.src)"></div>
+                    <div class="gallery-item"><img src="viking4.jpg" alt="Gallery 3" class="gallery-thumb"
+                            onclick="openLightbox(this.src)"></div>
+                    <div class="gallery-item"><img src="viking5.jpg" alt="Gallery 4" class="gallery-thumb"
+                            onclick="openLightbox(this.src)"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-wrapper">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="#" class="footer-logo-link">
+                        <img src="logo.png" alt="Bear Functional Logo" class="footer-logo">
+                        <span class="footer-brand-name">Bear Functional</span>
+                    </a>
+                </div>
+                <div class="footer-socials">
+                    <ul class="social-icon-list">
+                        <li>
+                            <a href="https://www.facebook.com/profile.php?id=61583956317694" target="_blank"
+                                aria-label="Facebook">
+                                <span class="social-icon">FB</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.instagram.com/bear.functional/" target="_blank" aria-label="Instagram">
+                                <span class="social-icon">IG</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-divider"></div>
+
+            <div class="footer-bottom-grid">
+                <div class="footer-info-column">
+                    <div class="footer-copyright">
+                        <p>&copy; 2026 Bear Functional Training.</p>
+                        <p data-i18n="footer-rights">Всички права запазени.</p>
+                    </div>
+                </div>
+
+                <div class="footer-location">
+                    <p class="location-text" data-i18n="footer-address">📍 ул. Пирин 1, Банско, България</p>
+                    <p class="location-text" data-i18n="footer-phone">📞 +359 XXX XXX XXX</p>
+                    <a href="https://www.google.com/maps/search/Bear+Functional+Training+Bansko" target="_blank"
+                        class="btn-secondary btn-sm" data-i18n="footer-map-btn"
+                        style="margin-top: 1rem; display: inline-flex;">
+                        📍 Виж в Google Maps
+                    </a>
+                </div>
+
+                <div class="footer-nav-container">
+                    <nav class="footer-nav">
+                        <ul>
+                            <li><a href="#" data-i18n="nav-home">Начало</a></li>
+                            <li><a href="#schedule" data-i18n="nav-schedule">Тренировки</a></li>
+                            <li><a href="#about" data-i18n="nav-about">За мен</a></li>
+                            <li><a href="#contact" data-i18n="nav-contact">Контакт</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Workout Details Modal -->
+    <div id="workout-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-body">
+                <div class="video-container">
+                    <video id="modal-video" controls muted loop playsinline>
+                        <source src="" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <div id="video-placeholder" class="video-placeholder">
+                        <span>🎬 Video Preview</span>
+                    </div>
+                </div>
+                <div class="modal-info">
+                    <h2 id="modal-title"></h2>
+                    <p id="modal-desc"></p>
+                    <button id="modal-book-btn" class="btn-primary" data-i18n="hero-cta">Запиши се сега</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox-modal" class="modal lightbox">
+        <span class="close-lightbox">&times;</span>
+        <img class="lightbox-content" id="lightbox-img">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
